@@ -31,11 +31,15 @@ try {
       }
 
       if (meta && meta.bill) {
-        const chargeRes = await chargeStatusCheck(Actor, record.domain, runId);
-        if (chargeRes.charged) chargedCount += 1;
-        if (chargeRes.limitReached) {
-          log.warning('User max charge limit reached — stopping remaining checks cleanly.');
-          return { stop: true };
+        try {
+          const chargeRes = await chargeStatusCheck(Actor, record.domain, runId);
+          if (chargeRes.charged) chargedCount += 1;
+          if (chargeRes.limitReached) {
+            log.warning('User max charge limit reached — stopping remaining checks cleanly.');
+            return { stop: true };
+          }
+        } catch (chargeErr) {
+          log.warning(`Charge call warning for ${record.domain}: ${chargeErr.message}`);
         }
       }
       return { stop: false };
@@ -45,6 +49,8 @@ try {
   const finalSummary = { ...summary, chargedCount };
   await Actor.setValue('SUMMARY', finalSummary);
   log.info('Status monitoring run completed.', finalSummary);
-} finally {
   await Actor.exit();
+} catch (err) {
+  log.exception(err, 'Status monitoring run failed');
+  await Actor.fail(err && err.message ? err.message : String(err));
 }
