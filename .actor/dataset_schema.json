@@ -6,15 +6,15 @@
       "vendor": { "type": "string", "title": "Vendor" },
       "operationalStatus": { "type": "string", "title": "Live Status" },
       "hasActiveIncident": { "type": "boolean", "title": "Active Incident" },
-      "activeIncidentCount": { "type": "integer", "title": "Active Count" },
-      "degradedComponents": { "type": "array", "title": "Degraded Components" },
-      "incidentsLast7Days": { "type": "integer", "title": "Incidents (7d)" },
-      "incidentsLast30Days": { "type": "integer", "title": "Incidents (30d)" },
-      "avgMttrMinutes30d": { "type": "number", "title": "Avg MTTR (min)" },
-      "reliabilityScore": { "type": "integer", "title": "Reliability Score" },
-      "reliabilityGrade": { "type": "string", "title": "Grade" },
-      "statusPageUrl": { "type": "string", "title": "Status URL" },
-      "alertSummary": { "type": "string", "title": "Alert Summary" }
+      "activeIncidentCount": { "type": ["integer", "null"], "title": "Active Count" },
+      "degradedComponents": { "type": ["array", "null"], "title": "Degraded Components" },
+      "incidentsLast7Days": { "type": ["integer", "null"], "title": "Incidents (7d)" },
+      "incidentsLast30Days": { "type": ["integer", "null"], "title": "Incidents (30d)" },
+      "avgMttrMinutes30d": { "type": ["number", "null"], "title": "Avg MTTR (min)" },
+      "reliabilityScore": { "type": ["integer", "null"], "title": "Reliability Score" },
+      "reliabilityGrade": { "type": ["string", "null"], "title": "Grade" },
+      "statusPageUrl": { "type": ["string", "null"], "title": "Status URL" },
+      "alertSummary": { "type": ["string", "null"], "title": "Alert Summary" }
     }
   },
   "views": {
