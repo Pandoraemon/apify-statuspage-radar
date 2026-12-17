@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "statuspage-incident-radar",
+  "title": "SaaS Status Page, Live Outage & 30-Day MTTR Monitor (MCP)",
+  "description": "Monitor live outages, degraded components, upcoming maintenance, 7d/30d incident counts, and MTTR across OpenAI, Anthropic, GitHub, Cloudflare, Stripe, Slack, Vercel, and any public Statuspage/Instatus vendor. Built for DevOps, n8n & MCP AI agents.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile"
+}

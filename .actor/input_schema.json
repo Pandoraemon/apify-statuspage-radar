@@ -1,0 +1,64 @@
+{
+  "title": "SaaS Status Page & Outage Monitor Input",
+  "description": "Enter SaaS vendor domains (e.g., openai.com, github.com, stripe.com) or direct status page URLs (e.g., https://status.anthropic.com). Returns live operational state, active incidents, degraded components, upcoming maintenance, and 30-day MTTR reliability metrics.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "targets": {
+      "title": "Vendor Domains or Status Page URLs",
+      "type": "array",
+      "description": "List of SaaS domains (openai.com, anthropic.com, stripe.com, cloudflare.com, slack.com) or direct status page URLs to monitor.",
+      "editor": "stringList",
+      "prefill": [
+        "openai.com",
+        "anthropic.com",
+        "github.com",
+        "cloudflare.com",
+        "stripe.com",
+        "slack.com"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 300
+    },
+    "include30DayHistory": {
+      "title": "Include 7-Day & 30-Day Incident History + MTTR",
+      "type": "boolean",
+      "description": "Fetch recent incident history to compute 7-day/30-day outage frequency, major incident counts, average Mean Time To Resolution (MTTR in minutes), and 0-100 reliability score.",
+      "default": true
+    },
+    "includeUpcomingMaintenance": {
+      "title": "Include Upcoming Scheduled Maintenances",
+      "type": "boolean",
+      "description": "Check upcoming scheduled maintenance windows from public Statuspage feeds.",
+      "default": true
+    },
+    "onlyWithIncidents": {
+      "title": "Only Output Vendors With Active Issues",
+      "type": "boolean",
+      "description": "Useful for scheduled n8n/Slack alerting: push to dataset only when a vendor has an active incident, degraded component, or non-operational state.",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrent Checks",
+      "type": "integer",
+      "description": "Number of vendor status pages queried concurrently (1–20).",
+      "default": 8,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "HTTP timeout in milliseconds for each public status feed request.",
+      "default": 8000,
+      "minimum": 2000,
+      "maximum": 20000
+    }
+  },
+  "required": [
+    "targets"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "SaaS Status & Reliability Monitor Output",
+  "description": "Links to per-vendor status/MTTR dataset records and aggregate fleet health summary.",
+  "type": "object",
+  "properties": {
+    "statuses": {
+      "type": "string",
+      "title": "Vendor Status Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Fleet Health Summary JSON",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

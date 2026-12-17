@@ -1,0 +1,18 @@
+{
+  "name": "statuspage-incident-radar",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "MCP-ready SaaS Status Page, Live Outage & 30-Day MTTR Reliability Monitor (OpenAI, Claude, GitHub, Stripe, Cloudflare, Slack, Vercel & any Statuspage/Instatus URL).",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

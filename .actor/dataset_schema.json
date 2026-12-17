@@ -1,0 +1,54 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "vendor": { "type": "string", "title": "Vendor" },
+      "operationalStatus": { "type": "string", "title": "Live Status" },
+      "hasActiveIncident": { "type": "boolean", "title": "Active Incident" },
+      "activeIncidentCount": { "type": "integer", "title": "Active Count" },
+      "degradedComponents": { "type": "array", "title": "Degraded Components" },
+      "incidentsLast7Days": { "type": "integer", "title": "Incidents (7d)" },
+      "incidentsLast30Days": { "type": "integer", "title": "Incidents (30d)" },
+      "avgMttrMinutes30d": { "type": "number", "title": "Avg MTTR (min)" },
+      "reliabilityScore": { "type": "integer", "title": "Reliability Score" },
+      "reliabilityGrade": { "type": "string", "title": "Grade" },
+      "statusPageUrl": { "type": "string", "title": "Status URL" },
+      "alertSummary": { "type": "string", "title": "Alert Summary" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Fleet Status & Reliability",
+      "transformation": {
+        "fields": [
+          "vendor",
+          "operationalStatus",
+          "hasActiveIncident",
+          "reliabilityGrade",
+          "reliabilityScore",
+          "incidentsLast7Days",
+          "incidentsLast30Days",
+          "avgMttrMinutes30d",
+          "degradedComponents",
+          "alertSummary"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "vendor": { "label": "Vendor", "format": "text" },
+          "operationalStatus": { "label": "Live Status", "format": "text" },
+          "hasActiveIncident": { "label": "Incident?", "format": "boolean" },
+          "reliabilityGrade": { "label": "Grade", "format": "text" },
+          "reliabilityScore": { "label": "Score", "format": "number" },
+          "incidentsLast7Days": { "label": "7d Inc.", "format": "number" },
+          "incidentsLast30Days": { "label": "30d Inc.", "format": "number" },
+          "avgMttrMinutes30d": { "label": "MTTR (min)", "format": "number" },
+          "degradedComponents": { "label": "Affected", "format": "array" },
+          "alertSummary": { "label": "Summary", "format": "text" }
+        }
+      }
+    }
+  }
+}

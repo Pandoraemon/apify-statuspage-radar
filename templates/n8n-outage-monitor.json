@@ -1,0 +1,56 @@
+{
+  "name": "Hourly Critical SaaS Outage & MTTR Alert (Apify -> Slack)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "hours", "hoursInterval": 1 }]
+        }
+      },
+      "id": "hourly-trigger",
+      "name": "Every Hour",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/pandoraemon~statuspage-incident-radar/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"targets\": [\"openai.com\", \"anthropic.com\", \"github.com\", \"cloudflare.com\", \"stripe.com\", \"vercel.com\", \"supabase.com\"],\n  \"include30DayHistory\": true,\n  \"onlyWithIncidents\": true\n}"
+      },
+      "id": "run-radar",
+      "name": "Check SaaS Status Fleet (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://hooks.slack.com/services/REPLACE/WITH/WEBHOOK",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"text\": \"🚨 *SaaS Outage Alert*: *{{ $json.vendor }}* is currently `{{ $json.operationalStatus }}`\\nAffected: {{ ($json.degradedComponents || []).join(', ') || 'See status page' }}\\nSummary: {{ $json.alertSummary }}\\nStatus Page: {{ $json.statusPageUrl }}\"\n}"
+      },
+      "id": "slack-outage",
+      "name": "Post Outage Alert to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Every Hour": {
+      "main": [[{ "node": "Check SaaS Status Fleet (Apify)", "type": "main", "index": 0 }]]
+    },
+    "Check SaaS Status Fleet (Apify)": {
+      "main": [[{ "node": "Post Outage Alert to Slack", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

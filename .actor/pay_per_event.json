@@ -1,0 +1,9 @@
+[
+  {
+    "status-checked": {
+      "eventTitle": "Vendor status checked",
+      "eventDescription": "Charged once per successfully monitored public SaaS vendor status page (includes live incidents, degraded components, upcoming maintenance, and 30-day MTTR). Invalid or unreachable targets are never charged.",
+      "eventPriceUsd": 0.008
+    }
+  }
+]
